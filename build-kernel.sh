@@ -270,7 +270,8 @@ function build_kernel() {
     # build rtw_8822ce wifi driver
     (cd ${OUT} && {
         if [ ! -d rtw88 ]; then
-            git clone https://github.com/lwfinger/rtw88 -b master rtw88
+            git clone --no-checkout https://github.com/lwfinger/rtw88 rtw88
+            git -C rtw88 checkout --detach ea87a160eecc036c21eedbdee9a00f1706ddf9ef
         fi
         (cd rtw88/ && {
             make CROSS_COMPILE=${CROSS_COMPILE} ARCH=${ARCH} -C ${KERNEL_SRC} M=$(pwd)
